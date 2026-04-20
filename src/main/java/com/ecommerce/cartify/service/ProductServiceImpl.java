@@ -1,6 +1,7 @@
 package com.ecommerce.cartify.service;
 
 import com.ecommerce.cartify.entity.Product;
+import com.ecommerce.cartify.exceptions.ProductNotFoundException;
 import com.ecommerce.cartify.model.ProductResponse;
 import com.ecommerce.cartify.repository.ProductRepo;
 import com.ecommerce.cartify.specification.ProductSpecification;
@@ -20,7 +21,7 @@ public class ProductServiceImpl implements ProductService{
     @Override
     public ProductResponse getProductById(Integer productId) {
         Product product = productRepo.findById(productId)
-                .orElseThrow(() -> new RuntimeException("Product doesn't exist"));
+                .orElseThrow(() -> new ProductNotFoundException("Product doesn't exist"));
         ProductResponse productResponse = convertToProductResponse(product);
         return productResponse;
     }
